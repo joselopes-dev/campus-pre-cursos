@@ -1,0 +1,793 @@
+import { Course, Module, Discipline, Lesson, FinalExamQuestion } from '../types/index.ts';
+import {
+  CLINICAL_COURSE_ID,
+  CLINICAL_COURSE,
+  CLINICAL_MODULES,
+  CLINICAL_DISCIPLINES,
+} from './clinical-analysis-seed.ts';
+
+export const PRE_COURSE_DISCIPLINE_HOURS = 10;
+export const AI_COURSE_ID = 'curso-ia';
+
+export const AI_COURSE: Course = {
+  id: AI_COURSE_ID,
+  slug: 'inteligencia-artificial',
+  title: 'Pré-Curso de Inteligência Artificial — CAMPUS IA',
+  shortTitle: 'Inteligência Artificial',
+  badge: 'IA',
+  description:
+    'Formação preparatória intensiva de 200 horas cobrindo fundamentos de computação, Python, Ciência de Dados, Machine Learning, Deep Learning, MLOps, LLMs e LGPD.',
+  accentColor: 'indigo',
+  officialMatrixReference:
+    'Matriz Curricular Institucional — Pré-Curso de Inteligência Artificial (20 disciplinas de 10h cada).',
+  disciplineHours: PRE_COURSE_DISCIPLINE_HOURS,
+  isActive: true,
+  order: 1,
+};
+
+export const MODULES: Module[] = [
+  {
+    id: 1,
+    courseId: AI_COURSE_ID,
+    code: 'MOD-I-IA',
+    title: 'Módulo I — Fundamentos de Computação e Matemática para IA',
+    subtitle: 'Nivelamento técnico, pensamento computacional e introdução à inteligência artificial',
+    total_hours: 60,
+    description: 'Bases sólidas de sistemas, programação em Python, dados e ferramentas matemáticas essenciais.',
+    order: 1,
+    isSingleStage: false,
+  },
+  {
+    id: 2,
+    courseId: AI_COURSE_ID,
+    code: 'MOD-II-IA',
+    title: 'Módulo II — Aprendizado de Máquina, Deep Learning e PLN',
+    subtitle: 'Modelagem preditiva, redes neurais e processamento de linguagem natural',
+    total_hours: 60,
+    description: 'Aprofundamento prático em algoritmos de Machine Learning, Deep Learning, Visão e PLN.',
+    order: 2,
+    isSingleStage: false,
+  },
+  {
+    id: 3,
+    courseId: AI_COURSE_ID,
+    code: 'MOD-III-IA',
+    title: 'Módulo III — MLOps, LLMs, Governança e Aplicações Avançadas',
+    subtitle: 'Engenharia de modelos, implantação em produção, segurança e projetos práticos',
+    total_hours: 80,
+    description: 'Ciclo de vida de IA em produção, grandes modelos de linguagem, ética, LGPD e projeto final.',
+    order: 3,
+    isSingleStage: false,
+  },
+];
+
+export const DISCIPLINES: Discipline[] = [
+  // MÓDULO I (60h - 6 disciplinas de 10h)
+  {
+    id: 'disc-01',
+    order: 1,
+    code: 'INF-101',
+    moduleId: 1,
+    title: 'Fundamentos de Informática, Sistemas Operacionais e Ferramentas de Programação',
+    hours: 10,
+    summary: 'Arquitetura básica de computadores, ecossistema Linux/CLI, Git/GitHub, ambientes virtuais e ferramentas do desenvolvedor moderno.',
+    competencies: [
+      'Operar sistemas operacionais Linux via linha de comando',
+      'Configurar ambientes de desenvolvimento e controle de versão Git',
+      'Compreender fundamentos de arquitetura de hardware para aceleração computacional',
+    ],
+    localMaterialPath: '/cursos/modulo-1/01-fundamentos',
+    totalLessons: 1,
+  },
+  {
+    id: 'disc-02',
+    order: 2,
+    code: 'LOG-102',
+    moduleId: 1,
+    title: 'Lógica de Programação e Algoritmos',
+    hours: 10,
+    summary: 'Construção de pensamento algorítmico, estruturas condicionais e de repetição, vetores, matrizes, funções e modularização.',
+    competencies: [
+      'Construir algoritmos estruturados para resolução de problemas reais',
+      'Dominar estruturas de controle e manipulação de conjuntos de dados',
+      'Calcular complexidade assintótica básica de algoritmos',
+    ],
+    localMaterialPath: '/cursos/modulo-1/02-logica',
+    totalLessons: 1,
+  },
+  {
+    id: 'disc-03',
+    order: 3,
+    code: 'PYT-103',
+    moduleId: 1,
+    title: 'Programação em Python',
+    hours: 10,
+    summary: 'Sintaxe fundamental de Python, tipos de dados avançados, manipulação de arquivos, orientação a objetos e boas práticas de código.',
+    competencies: [
+      'Desenvolver scripts e programas modulares em Python 3',
+      'Trabalhar com Programação Orientada a Objetos e tratamento de exceções',
+      'Manipular estruturas de dados eficientes (listas, dicionários, tuplas, conjuntos)',
+    ],
+    localMaterialPath: '/cursos/modulo-1/03-python',
+    totalLessons: 1,
+  },
+  {
+    id: 'disc-04',
+    order: 4,
+    code: 'BD-104',
+    moduleId: 1,
+    title: 'Banco de Dados e Big Data',
+    hours: 10,
+    summary: 'Modelagem relacional, consultas SQL avançadas em PostgreSQL, introdução a bancos NoSQL e conceitos fundamentais de Big Data.',
+    competencies: [
+      'Projetar esquemas relacionais normalizados no PostgreSQL',
+      'Elaborar consultas analíticas complexas com joins, agregações e subqueries',
+      'Compreender o ecossistema e pipelines de processamento de Big Data',
+    ],
+    localMaterialPath: '/cursos/modulo-1/04-banco-dados',
+    totalLessons: 1,
+  },
+  {
+    id: 'disc-05',
+    order: 5,
+    code: 'MAT-105',
+    moduleId: 1,
+    title: 'Matemática e Estatística Aplicada à IA',
+    hours: 10,
+    summary: 'Álgebra linear (vetores e matrizes), cálculo diferencial básico para gradiente descendente, probabilidade e inferência estatística.',
+    competencies: [
+      'Operar matrizes e transformações lineares para representação vetorial',
+      'Aplicar derivadas e gradientes no contexto de otimização de funções',
+      'Realizar análise exploratória de dados e testes estatísticos descritivos',
+    ],
+    localMaterialPath: '/cursos/modulo-1/05-matematica-estatistica',
+    totalLessons: 1,
+  },
+  {
+    id: 'disc-06',
+    order: 6,
+    code: 'FIA-106',
+    moduleId: 1,
+    title: 'Fundamentos de IA e Aprendizado de Máquina',
+    hours: 10,
+    summary: 'História e taxonomia da inteligência artificial, agentes inteligentes, paradigmas de aprendizado (supervisionado, não-supervisionado e por reforço).',
+    competencies: [
+      'Classificar os diferentes paradigmas e arquiteturas de sistemas de IA',
+      'Distinguir tarefas de regressão, classificação e agrupamento',
+      'Avaliar métricas de desempenho (acurácia, precisão, recall, F1-score)',
+    ],
+    localMaterialPath: '/cursos/modulo-1/06-fundamentos-ia',
+    totalLessons: 1,
+  },
+
+  // MÓDULO II (60h - 6 disciplinas de 10h)
+  {
+    id: 'disc-07',
+    order: 7,
+    code: 'CD-201',
+    moduleId: 2,
+    title: 'Python para Ciência de Dados',
+    hours: 10,
+    summary: 'Manipulação e análise de dados tabulares com NumPy e Pandas; visualização técnica com Matplotlib e Seaborn; pré-processamento de datasets.',
+    competencies: [
+      'Limpar, transformar e tratar dados ausentes ou inconsistentes',
+      'Criar visualizações gráficas explicativas para tomada de decisão',
+      'Construir pipelines automatizados de preparação de features',
+    ],
+    localMaterialPath: '/cursos/modulo-2/07-python-ciencia-dados',
+    totalLessons: 1,
+  },
+  {
+    id: 'disc-08',
+    order: 8,
+    code: 'MLA-202',
+    moduleId: 2,
+    title: 'Machine Learning Aplicado',
+    hours: 10,
+    summary: 'Algoritmos clássicos com Scikit-Learn: regressão linear/logística, árvores de decisão, florestas aleatórias, SVM, KNN, K-Means e PCA.',
+    competencies: [
+      'Treinar e validar modelos preditivos supervisionados e não-supervisionados',
+      'Aplicar validação cruzada, ajuste de hiperparâmetros e prevenção de overfitting',
+      'Interpretar a importância de atributos e curvas ROC/AUC',
+    ],
+    localMaterialPath: '/cursos/modulo-2/08-ml-aplicado',
+    totalLessons: 1,
+  },
+  {
+    id: 'disc-09',
+    order: 9,
+    code: 'DL-203',
+    moduleId: 2,
+    title: 'Redes Neurais Artificiais e Deep Learning',
+    hours: 10,
+    summary: 'Perceptrons, backpropagation, redes neurais densas (MLP), convolucionais (CNN) e recorrentes (RNN/LSTM) com PyTorch/TensorFlow.',
+    competencies: [
+      'Construir e treinar arquiteturas de redes neurais profundas',
+      'Configurar funções de perda, otimizadores (Adam, SGD) e regularização',
+      'Aplicar técnicas de Transfer Learning com modelos pré-treinados',
+    ],
+    localMaterialPath: '/cursos/modulo-2/09-deep-learning',
+    totalLessons: 1,
+  },
+  {
+    id: 'disc-10',
+    order: 10,
+    code: 'PLN-204',
+    moduleId: 2,
+    title: 'Processamento de Linguagem Natural (PLN) Chatbots',
+    hours: 10,
+    summary: 'Tokenização, lematização, embeddings de texto (Word2Vec, GloVe), análise de sentimentos e construção de agentes conversacionais.',
+    competencies: [
+      'Processar e normalizar textos para pipelines de PLN',
+      'Treinar classificadores de intenções e entidades para chatbots',
+      'Implementar interfaces conversacionais interativas',
+    ],
+    localMaterialPath: '/cursos/modulo-2/10-pln-chatbots',
+    totalLessons: 1,
+  },
+  {
+    id: 'disc-11',
+    order: 11,
+    code: 'MET-205',
+    moduleId: 2,
+    title: 'Metodologia para Elaboração de Produções Técnicas',
+    hours: 10,
+    summary: 'Normas técnicas da ABNT, elaboração de relatórios técnicos de IA, documentação de experimentos, reprodutibilidade científica e apresentação.',
+    competencies: [
+      'Redigir relatórios técnicos e científicos com rigor metodológico',
+      'Garantir documentação reprodutível de experimentos de aprendizado de máquina',
+      'Comunicar resultados complexos para stakeholders técnicos e não-técnicos',
+    ],
+    localMaterialPath: '/cursos/modulo-2/11-metodologia',
+    totalLessons: 1,
+  },
+  {
+    id: 'disc-12',
+    order: 12,
+    code: 'PPS-206',
+    moduleId: 2,
+    title: 'Prática Profissional Supervisionada I',
+    hours: 10,
+    summary: 'Desenvolvimento de projeto prático integrador aplicando ciência de dados e machine learning para resolução de um problema comunitário ou industrial.',
+    competencies: [
+      'Conceber e executar um projeto aplicado de ponta a ponta',
+      'Integrar técnicas de coleta, tratamento e modelagem preditiva',
+      'Apresentar produto técnico funcional com documentação completa',
+    ],
+    localMaterialPath: '/cursos/modulo-2/12-pratica-supervisionada-1',
+    totalLessons: 1,
+  },
+
+  // MÓDULO III (80h - 8 disciplinas de 10h)
+  {
+    id: 'disc-13',
+    order: 13,
+    code: 'SEG-301',
+    moduleId: 3,
+    title: 'Noções de Segurança, Governança de Dados LGPD Aplicada a Dados',
+    hours: 10,
+    summary: 'Lei Geral de Proteção de Dados (LGPD), anonimização de dados, viés algorítmico, ética em IA, cibersegurança e governança corporativa.',
+    competencies: [
+      'Identificar requisitos da LGPD em pipelines de coleta e treino de modelos',
+      'Detectar e mitigar vieses discriminatórios em conjuntos de dados e modelos',
+      'Aplicar práticas de segurança da informação em infraestruturas de dados',
+    ],
+    localMaterialPath: '/cursos/modulo-3/13-seguranca-lgpd',
+    totalLessons: 1,
+  },
+  {
+    id: 'disc-14',
+    order: 14,
+    code: 'ES-302',
+    moduleId: 3,
+    title: 'Engenharia de Software para IA',
+    hours: 10,
+    summary: 'Padrões de projeto para sistemas inteligentes, desenvolvimento orientado a testes (TDD), APIs RESTful para modelos, microsserviços e Docker.',
+    competencies: [
+      'Empacotar modelos de IA em contêineres Docker reutilizáveis',
+      'Construir APIs performáticas para servir inferências com baixa latência',
+      'Escrever testes automatizados de regressão para dados e modelos',
+    ],
+    localMaterialPath: '/cursos/modulo-3/14-engenharia-software-ia',
+    totalLessons: 1,
+  },
+  {
+    id: 'disc-15',
+    order: 15,
+    code: 'MLO-303',
+    moduleId: 3,
+    title: 'MLOPS e Deploy',
+    hours: 10,
+    summary: 'Integração contínua e entrega contínua (CI/CD) para modelos, rastreamento de experimentos com MLflow, monitoramento de data drift e deploy no Render/Cloud.',
+    competencies: [
+      'Implementar pipelines de CI/CD para retreinamento automático de modelos',
+      'Monitorar degradação de acurácia e desvio de dados (drift) em produção',
+      'Executar deploy em ambientes escaláveis de computação em nuvem (Render, GCP)',
+    ],
+    localMaterialPath: '/cursos/modulo-3/15-mlops-deploy',
+    totalLessons: 1,
+  },
+  {
+    id: 'disc-16',
+    order: 16,
+    code: 'ASS-304',
+    moduleId: 3,
+    title: 'Planejamento de Assistentes em Inteligência Artificial',
+    hours: 10,
+    summary: 'Arquitetura de agentes autônomos, chamadas de ferramentas (Function Calling), orquestração de diálogos multi-etapas e design instrucional centrado no usuário.',
+    competencies: [
+      'Projetar fluxos de conversação complexos e resolução autônoma de tarefas',
+      'Conectar assistentes a bancos de dados externos e ferramentas via APIs',
+      'Garantir barreiras de segurança (guardrails) e alinhamento do assistente',
+    ],
+    localMaterialPath: '/cursos/modulo-3/16-assistentes-ia',
+    totalLessons: 1,
+  },
+  {
+    id: 'disc-17',
+    order: 17,
+    code: 'LLM-305',
+    moduleId: 3,
+    title: 'LLMs e Inteligência Artificial',
+    hours: 10,
+    summary: 'Fundamentos de Transformers, atenção multi-cabeça, Prompt Engineering avançado, RAG (Retrieval-Augmented Generation), fine-tuning e modelos Gemini.',
+    competencies: [
+      'Arquitetar sistemas RAG com bancos de dados vetoriais e embeddings',
+      'Aplicar técnicas modernas de engenharia de prompts estruturados',
+      'Utilizar o SDK @google/genai com streaming e tratamento robusto de erros',
+    ],
+    localMaterialPath: '/cursos/modulo-3/17-llms-ia',
+    totalLessons: 1,
+  },
+  {
+    id: 'disc-18',
+    order: 18,
+    code: 'VIS-306',
+    moduleId: 3,
+    title: 'Visão Computacional Aplicada',
+    hours: 10,
+    summary: 'Processamento de imagens com OpenCV, detecção de objetos (YOLO), segmentação semântica, reconhecimento facial e aplicações industriais.',
+    competencies: [
+      'Pré-processar imagens e vídeos com transformações geométricas e filtros',
+      'Treinar e inferir modelos de detecção de objetos em tempo real',
+      'Integrar visão computacional com sistemas de automação e controle',
+    ],
+    localMaterialPath: '/cursos/modulo-3/18-visao-computacional',
+    totalLessons: 1,
+  },
+  {
+    id: 'disc-19',
+    order: 19,
+    code: 'GP-307',
+    moduleId: 3,
+    title: 'Gestão de Projetos em Inteligência Artificial',
+    hours: 10,
+    summary: 'Metodologias ágeis (Scrum, Kanban) aplicadas ao ciclo de vida de dados (CRISP-DM), estimativa de incerteza, KPIs de negócio e governança de entregas.',
+    competencies: [
+      'Gerenciar ciclos de sprints de experimentação e entrega em equipes de IA',
+      'Alinhar métricas técnicas (F1, MSE) a objetivos estratégicos de negócio',
+      'Mapear riscos técnicos, prazos e custos computacionais de modelos',
+    ],
+    localMaterialPath: '/cursos/modulo-3/19-gestao-projetos-ia',
+    totalLessons: 1,
+  },
+  {
+    id: 'disc-20',
+    order: 20,
+    code: 'PPS-308',
+    moduleId: 3,
+    title: 'Prática Profissional Supervisionada II',
+    hours: 10,
+    summary: 'Trabalho de Conclusão de Curso (TCC) aplicado: desenvolvimento, implantação em produção e defesa de uma solução tecnológica completa em IA.',
+    competencies: [
+      'Desenvolver uma solução full-stack com agente ou modelo de IA em produção',
+      'Defender o projeto perante banca avaliadora com demonstração ao vivo',
+      'Elaborar documentação técnica final e repositório de código aberto',
+    ],
+    localMaterialPath: '/cursos/modulo-3/20-pratica-supervisionada-2',
+    totalLessons: 1,
+  },
+];
+
+export const COURSES: Course[] = [AI_COURSE, CLINICAL_COURSE];
+
+export const ALL_MODULES: Module[] = [...MODULES, ...CLINICAL_MODULES];
+
+export const ALL_DISCIPLINES: Discipline[] = [
+  ...DISCIPLINES.map((d) => ({ ...d, courseId: d.courseId || AI_COURSE_ID, hours: PRE_COURSE_DISCIPLINE_HOURS })),
+  ...CLINICAL_DISCIPLINES.map((d) => ({ ...d, courseId: CLINICAL_COURSE_ID, hours: PRE_COURSE_DISCIPLINE_HOURS })),
+];
+
+export function calculatePreCourseHours(disciplinesCount: number): number {
+  return Math.max(0, disciplinesCount) * PRE_COURSE_DISCIPLINE_HOURS;
+}
+
+export function getCourseById(courseId?: string): Course {
+  if (!courseId) return AI_COURSE;
+  return COURSES.find((c) => c.id === courseId || c.slug === courseId) || AI_COURSE;
+}
+
+export function getCourseDisciplines(courseId: string = AI_COURSE_ID): Discipline[] {
+  const targetCourseId = getCourseById(courseId).id;
+  return ALL_DISCIPLINES.filter((d) => (d.courseId || AI_COURSE_ID) === targetCourseId)
+    .sort((a, b) => a.order - b.order);
+}
+
+export function getCourseModules(courseId: string = AI_COURSE_ID): Module[] {
+  const targetCourseId = getCourseById(courseId).id;
+  const courseDisciplines = getCourseDisciplines(targetCourseId);
+  return ALL_MODULES.filter((m) => (m.courseId || AI_COURSE_ID) === targetCourseId)
+    .sort((a, b) => a.order - b.order)
+    .map((mod) => {
+      const modDisciplines = courseDisciplines.filter((d) => d.moduleId === mod.id);
+      return {
+        ...mod,
+        courseId: targetCourseId,
+        disciplinesCount: modDisciplines.length,
+        total_hours: calculatePreCourseHours(modDisciplines.length),
+      };
+    });
+}
+
+export function getCoursesWithCalculatedMetrics(): Course[] {
+  return COURSES.slice()
+    .sort((a, b) => a.order - b.order)
+    .map((course) => {
+      const disciplines = getCourseDisciplines(course.id);
+      const modules = getCourseModules(course.id);
+      return {
+        ...course,
+        disciplineHours: PRE_COURSE_DISCIPLINE_HOURS,
+        totalDisciplines: disciplines.length,
+        totalModules: modules.length,
+        totalHours: calculatePreCourseHours(disciplines.length),
+      };
+    });
+}
+
+export function findDisciplineByIdOrSlug(idOrCode: string): Discipline | undefined {
+  if (!idOrCode) return undefined;
+  const key = idOrCode.trim().toLowerCase();
+  return ALL_DISCIPLINES.find(
+    (d) =>
+      d.id.toLowerCase() === key ||
+      d.code.toLowerCase() === key ||
+      d.localMaterialPath.toLowerCase().endsWith(`/${key}`)
+  );
+}
+
+export function getDisciplineLessons(disciplineId: string): Lesson[] {
+  const discipline = findDisciplineByIdOrSlug(disciplineId);
+  if (!discipline) return [];
+
+  const discNum = String(discipline.order || 1).padStart(2, '0');
+  const count = 1; // Apenas a primeira aula de cada disciplina
+  const lessons: Lesson[] = [];
+  const isClinical = (discipline.courseId || AI_COURSE_ID) === CLINICAL_COURSE_ID;
+
+  for (let i = 1; i <= count; i++) {
+    lessons.push({
+      id: `${discipline.id}-aula-${i}`,
+      disciplineId: discipline.id,
+      order: i,
+      title: `Aula 0${i}: ${getLessonTitle(discipline.code, i, discipline.title)}`,
+      summary: `Estudo guiado dos conceitos fundamentais, laboratório prático e avaliação de fixação da Aula 0${i}.`,
+      steps: [
+        {
+          stepNumber: 1,
+          type: 'video',
+          title: 'Vídeo-Aula Explicativa',
+          description: isClinical
+            ? 'Apresentação expositiva conceitual da unidade curricular de Análises Clínicas (em gravação institucional; conteúdo integral disponível na apostila técnica e slides).'
+            : 'Apresentação expositiva conceitual (Material audiovisual em gravação pelo estúdio institucional; conteúdo coberto na apostila técnica).',
+          requiredTimeMinutes: 25,
+          assetUrl: `${discipline.localMaterialPath}/video-aula-${discNum}.mp4`,
+          isAvailable: false,
+        },
+        {
+          stepNumber: 2,
+          type: 'slides',
+          title: 'Slides de Apresentação',
+          description: 'Lâminas didáticas sintetizadas em PDF disponíveis fisicamente no acervo local da disciplina.',
+          requiredTimeMinutes: 15,
+          assetUrl: `${discipline.localMaterialPath}/slides-aula-${discNum}.pdf`,
+          isAvailable: true,
+        },
+        {
+          stepNumber: 3,
+          type: 'pdf',
+          title: 'Material Didático em PDF',
+          description: 'Apostila técnica completa em PDF (Material didático oficial disponível no acervo local).',
+          requiredTimeMinutes: 30,
+          assetUrl: `${discipline.localMaterialPath}/apostila-aula-${discNum}.pdf`,
+          isAvailable: true,
+        },
+        {
+          stepNumber: 4,
+          type: 'quiz',
+          title: 'Teste de Fixação',
+          description: 'Avaliação conceitual objetiva com nota mínima 7.0 para validação do aprendizado.',
+          requiredTimeMinutes: 10,
+          isAvailable: true,
+        },
+        {
+          stepNumber: 5,
+          type: 'next_unlock',
+          title: 'Conclusão da Aula e Liberação da Avaliação Final',
+          description: 'Conclusão formal registrada no banco de dados e desbloqueio da Avaliação Final da disciplina.',
+          isAvailable: true,
+        },
+      ],
+    });
+  }
+
+  return lessons;
+}
+
+function getLessonTitle(code: string, lessonNumber: number, fallbackTitle?: string): string {
+  const titles: Record<string, string[]> = {
+    'INF-101': [
+      'Introdução à Arquitetura de Computadores e Sistemas Operacionais',
+      'Dominando o Terminal Linux e Comandos Essenciais',
+      'Controle de Versão com Git e Fluxos no GitHub',
+      'Gerenciamento de Pacotes e Ambientes Virtuais',
+    ],
+    'LOG-102': [
+      'Fundamentos de Raciocínio Algorítmico e Pseudocódigo',
+      'Estruturas de Decisão Condicional e Operadores Lógicos',
+      'Laços de Repetição e Eficiência de Algoritmos',
+      'Vetores, Matrizes e Modularização com Funções',
+    ],
+    'PYT-103': [
+      'Sintaxe Python Moderna, Variáveis e Tipagem Dinâmica',
+      'Estruturas de Dados Nativas: Listas, Dicionários e Sets',
+      'Funções, Parâmetros Arbitrários e Lambdas',
+      'Programação Orientada a Objetos: Classes, Objetos e Métodos',
+      'Manipulação de Arquivos, JSON e Tratamento de Exceções',
+    ],
+    'AC-101': ['Leitura Técnica, POPs e Terminologia em Análises Clínicas'],
+    'AC-102': ['Ética Profissional, Sigilo Diagnóstico e Humanização em Saúde'],
+    'AC-103': ['Estrutura e Redação de Relatórios Técnicos Laboratoriais'],
+    'AC-104': ['Soluções, Diluições, pH e Tampões em Laboratório Clínico'],
+    'AC-105': ['Anatomia e Fisiologia Aplicadas à Coleta e Diagnóstico'],
+    'AC-106': ['Educação em Saúde, Prevenção e Primeiros Socorros na Coleta'],
+    'AC-107': ['Gestão da Qualidade, Fluxo Operacional e Controle de Estoque'],
+    'AC-108': ['Biossegurança, NR-32, EPI/EPC, PGRSS e Segurança do Paciente'],
+    'AC-109': ['Organização Celular, Organelas e Microscopia Óptica'],
+    'AC-110': ['Correlação Clínico-Laboratorial e Fases do Exame Diagnóstico'],
+    'AC-111': ['Flebotomia, Tubos a Vácuo, Anticoagulantes e Triagem de Amostras'],
+    'AC-112': ['Hematopoiese, Hemograma Automatizado e Hematoscopia'],
+    'AC-201': ['Reações Antígeno-Anticorpo, ELISA e Testes Imunocromatográficos'],
+    'AC-202': ['Exame Qualitativo de Urina (EAS): Físico, Químico e Sedimentoscopia'],
+    'AC-203': ['Espectrofotometria, Perfil Glicídico, Lipídico, Renal e Hepático'],
+    'AC-204': ['Métodos Coproparasitológicos e Diagnóstico de Hemoparasitas'],
+    'AC-301': ['Bacteriologia Clínica, Coloração de Gram e Cultivo Bacteriano'],
+    'AC-302': ['Antibiograma, Micologia Clínica e Controle de Resistência'],
+    'AC-303': ['PCR, Eletroforese, Citometria de Fluxo e Automação Laboratorial'],
+    'AC-401': ['Integração Pré-Curso e Protocolos Preparatórios de Estágio (Etapa Única)'],
+  };
+
+  const defaultTitles = [
+    fallbackTitle ? `Fundamentos e Prática em ${fallbackTitle}` : 'Conceitos Teóricos e Fundamentos Metodológicos',
+    'Laboratório Prático e Implementação Técnica',
+    'Estudo de Casos Reais e Resolução de Problemas',
+    'Tópicos Avançados e Integração de Ferramentas',
+    'Síntese Curricular e Avaliação de Competências',
+  ];
+
+  if (titles[code] && titles[code][lessonNumber - 1]) {
+    return titles[code][lessonNumber - 1];
+  }
+  return defaultTitles[lessonNumber - 1] || `Tópico Temático da Aula 0${lessonNumber}`;
+}
+
+export function calculateTotalHours(courseId: string = AI_COURSE_ID): number {
+  return calculatePreCourseHours(getCourseDisciplines(courseId).length);
+}
+
+export function getDisciplineFinalExam(disciplineId: string): FinalExamQuestion[] {
+  const discipline = findDisciplineByIdOrSlug(disciplineId) || DISCIPLINES[0];
+  const questions: FinalExamQuestion[] = [];
+  const isClinical = (discipline.courseId || AI_COURSE_ID) === CLINICAL_COURSE_ID;
+
+  const clinicalTemplates = [
+    {
+      q: `Em ${discipline.title} (${discipline.code}), qual conduta garante a rastreabilidade e a segurança do paciente desde a fase pré-analítica?`,
+      opts: [
+        'Identificar tubos somente após a centrifugação, usando abreviações informais.',
+        'Conferir dois identificadores do paciente à beira do leito/box, rotular na presença do paciente e registrar horário e coletador.',
+        'Compartilhar amostras de pacientes diferentes em um único tubo para economizar insumos.',
+        'Dispensar o registro de não conformidades quando houver hemólise discreta.',
+      ],
+    },
+    {
+      q: `Considerando as normas de biossegurança aplicadas a ${discipline.title}, qual procedimento está correto no manejo de materiais perfurocortantes e biológicos?`,
+      opts: [
+        'Reencapar agulhas manualmente após a punção venosa antes do descarte.',
+        'Descartar perfurocortantes imediatamente em coletor rígido identificado até o limite indicado, sem reencapar agulhas, utilizando EPIs.',
+        'Descartar tubos com sangue total diretamente no lixo reciclável comum.',
+        'Realizar pipetagem por sucção oral quando o micropipetador estiver descalibrado.',
+      ],
+    },
+    {
+      q: `Na rotina técnica de ${discipline.title}, como devem ser seguidos os Procedimentos Operacionais Padrão (POPs)?`,
+      opts: [
+        'Como documentos padronizados e atualizados que asseguram reprodutibilidade analítica e conformidade regulatória (RDC ANVISA).',
+        'Apenas como textos opcionais consultados em caso de auditoria externa.',
+        'Substituindo as instruções do fabricante de reagentes por estimativas visuais.',
+        'Alterando tempos de incubação livremente conforme o volume da demanda do dia.',
+      ],
+    },
+    {
+      q: `Durante o controle interno da qualidade (CIQ) relacionado a ${discipline.code}, qual é a ação imediata diante de violação de regra de controle (ex.: desvio sistemático)?`,
+      opts: [
+        'Liberar os laudos normalmente e investigar apenas no mês seguinte.',
+        'Suspender a liberação da rotina afetada, investigar reagentes/calibração/equipamento e registrar ação corretiva.',
+        'Apagar o ponto fora do gráfico de Levey-Jennings para manter a média.',
+        'Repetir o controle sem verificar validade dos calibradores até passar por acaso.',
+      ],
+    },
+    {
+      q: `No contexto de ${discipline.summary.slice(0, 60)}..., qual cuidado preserva a integridade da amostra biológica?`,
+      opts: [
+        'Observar o anticoagulante correto, proporção sangue/aditivo, homogeneização suave por inversão e prazo/temperatura de transporte.',
+        'Agitar vigorosamente os tubos com sangue total para acelerar a coagulação.',
+        'Expor amostras sensíveis à luz diretamente ao sol antes da análise.',
+        'Congelar sangue total em tubo com EDTA destinado à contagem hematológica.',
+      ],
+    },
+    {
+      q: `Em relação à ética profissional e proteção de dados clínicos (LGPD) em ${discipline.code}, qual postura é obrigatória para o técnico em Análises Clínicas?`,
+      opts: [
+        'Comentar resultados de exames positivos em áreas comuns do laboratório ou redes sociais.',
+        'Manter sigilo absoluto sobre resultados, diagnósticos e dados pessoais sensíveis, restringindo o acesso ao sistema autorizado.',
+        'Entregar laudos impressos a terceiros sem documento de autorização ou conferência.',
+        'Compartilhar senha pessoal de acesso ao LIS com estagiários recém-chegados.',
+      ],
+    },
+    {
+      q: `Sobre a calibração, manutenção preventiva e verificação de equipamentos em ${discipline.title}, qual afirmação é verdadeira?`,
+      opts: [
+        'Centrífugas, micropipetas e analisadores devem possuir registros periódicos de calibração e verificação funcional rastreáveis.',
+        'Equipamentos automatizados dispensam qualquer verificação diária ou controle de qualidade.',
+        'A limpeza de bancadas pode ser feita apenas com água destilada após derramamento biológico.',
+        'Termômetros de geladeiras de reagentes não precisam de registro diário de temperatura mínima e máxima.',
+      ],
+    },
+    {
+      q: `Qual indicador evidencia integração adequada entre as fases pré-analítica, analítica e pós-analítica em ${discipline.title}?`,
+      opts: [
+        'Amostra corretamente coletada e conservada, ensaio validado por controles de qualidade e laudo emitido sem erros de transcrição.',
+        'Redução do tempo de centrifugação pela metade sem validação técnica.',
+        'Liberação automática de valores críticos sem notificação imediata à equipe médica.',
+        'Reaproveitamento de ponteiras descartáveis em ensaios sorológicos distintos.',
+      ],
+    },
+    {
+      q: `Qual é a regra de carga horária e organização documental aplicada a este componente (${discipline.code}) no Pré-Curso CAMPUS IA?`,
+      opts: [
+        'Carga horária oficial completa da matriz CETAM aplicada diretamente sem distinção.',
+        'Carga horária padronizada de 10 horas no pré-curso preparatório, preservando a matriz CETAM apenas como referência documental.',
+        'Carga horária variável sem relação com o número de disciplinas.',
+        'Componente opcional sem avaliação final ou registro no histórico.',
+      ],
+    },
+    {
+      q: `Qual critério acadêmico é obrigatório para aprovação na Avaliação Final do componente ${discipline.code}?`,
+      opts: [
+        'Obtenção de nota igual ou superior a 7,0 (70% de aproveitamento) calculada pelo sistema no backend.',
+        'Apenas acessar a página inicial da disciplina sem responder às questões.',
+        'Acertar somente 1 das 10 questões objetivas apresentadas.',
+        'Solicitar aprovação informal sem conclusão das etapas de estudo.',
+      ],
+    },
+  ];
+
+  const aiTemplates = [
+    {
+      q: `Em ${discipline.title}, qual é o princípio orientador fundamental para assegurar a reprodutibilidade dos experimentos?`,
+      opts: [
+        'Execução em notebooks locais sem controle de versão ou dependências.',
+        'Versionamento estrito do código, sementes aleatórias (seeds), dados e ambientes de execução isolados.',
+        'Armazenamento dos modelos apenas na memória RAM sem serialização.',
+        'Utilização exclusiva de bibliotecas sem documentação técnica.',
+      ],
+    },
+    {
+      q: `Considerando as competências de ${discipline.code}, como a validação cruzada contribui para a robustez de modelos?`,
+      opts: [
+        'Aumenta o risco de vazamento de dados (data leakage) em todas as partições.',
+        'Garante que os hiperparâmetros sejam selecionados aleatoriamente em produção.',
+        'Permite estimar a capacidade de generalização do modelo e mitigar o sobreajuste (overfitting).',
+        'Substitui a necessidade de métricas de avaliação quantitativas.',
+      ],
+    },
+    {
+      q: `Na arquitetura de software e dados para ${discipline.title}, qual é o papel das restrições de integridade referencial?`,
+      opts: [
+        'Garantir a consistência lógica entre entidades relacionadas, impedindo registros órfãos.',
+        'Desabilitar índices de busca para acelerar comandos SELECT.',
+        'Impedir que qualquer usuário autenticado leia os dados de suas próprias sessões.',
+        'Executar migrações assíncronas sem transações ACID.',
+      ],
+    },
+    {
+      q: `No desenvolvimento com foco em ${discipline.summary.slice(0, 50)}..., qual prática de segurança deve ser observada?`,
+      opts: [
+        'Inserir chaves secretas de APIs nos arquivos JavaScript públicos do frontend.',
+        'Isolar segredos em variáveis de ambiente acessíveis unicamente pelo backend e proteger endpoints com autenticação e rate limiting.',
+        'Confiar exclusivamente no navegador do cliente para validar autorizações de acesso.',
+        'Registrar senhas e tokens de autenticação em texto claro nos logs do sistema.',
+      ],
+    },
+    {
+      q: `Qual é o impacto ético e de governança mais relevante abordado no percurso formativo de ${discipline.code}?`,
+      opts: [
+        'A detecção e mitigação de vieses algorítmicos em conjuntos de dados e a conformidade com a LGPD.',
+        'A priorização da velocidade de inferência sobre qualquer consideração de privacidade.',
+        'A eliminação de auditorias humanas em decisões críticas de sistemas de IA.',
+        'A recusa em documentar limitações ou margens de erro de modelos automatizados.',
+      ],
+    },
+    {
+      q: `Durante o ciclo de vida de modelos em ${discipline.title}, o que caracteriza o fenômeno de data drift?`,
+      opts: [
+        'A alteração da distribuição estatística dos dados de entrada em produção em relação aos dados de treino.',
+        'A perda física de conexão de rede com o banco de dados relacional.',
+        'O aumento instantâneo do tamanho do arquivo de pesos da rede neural.',
+        'O cancelamento automático de assinaturas de cookies de sessão.',
+      ],
+    },
+    {
+      q: `No contexto de ${discipline.title}, qual estratégia técnica otimiza o tempo de resposta em consultas complexas?`,
+      opts: [
+        'Criação de índices B-tree nos campos frequentemente filtrados e análise de planos de execução (EXPLAIN).',
+        'Remoção de todas as chaves primárias e chaves estrangeiras da base de dados.',
+        'Execução de varredura completa da tabela (Seq Scan) para todas as requisições.',
+        'Transferência de toda a lógica relacional para o frontend.',
+      ],
+    },
+    {
+      q: `Ao projetar pipelines de dados e IA em ${discipline.code}, qual é a finalidade de contêineres e imagens Docker?`,
+      opts: [
+        'Empacotar aplicação, bibliotecas e dependências de sistema em um ambiente padronizado e portável.',
+        'Substituir completamente o banco de dados PostgreSQL em produção.',
+        'Aumentar o acoplamento do sistema ao hardware específico da máquina de desenvolvimento.',
+        'Eliminar a necessidade de testes de unidade e integração.',
+      ],
+    },
+    {
+      q: `Em ambientes de produção no Render.com, como deve ser gerenciada a persistência de arquivos gerados pela aplicação?`,
+      opts: [
+        'Gravando diretamente no sistema de arquivos local da instância efêmera sem volumes.',
+        'Utilizando discos persistentes montados (Render Persistent Disk) ou Object Storage (S3/GCS/R2) com URLs controladas.',
+        'Armazenando arquivos binários pesados como strings no localStorage do navegador.',
+        'Descartando qualquer arquivo ao término de cada requisição HTTP.',
+      ],
+    },
+    {
+      q: `Qual critério acadêmico é obrigatório para aprovação nesta Avaliação Final do componente ${discipline.code}?`,
+      opts: [
+        'Obtenção de nota igual ou superior a 7,0 (70% de aproveitamento) calculada estritamente pelo backend.',
+        'Apenas visualização das questões sem submissão de respostas.',
+        'Acerto de pelo menos 1 questão das 10 apresentadas.',
+        'Solicitação verbal ao assistente de inteligência artificial.',
+      ],
+    },
+  ];
+
+  const questionTemplates = isClinical ? clinicalTemplates : aiTemplates;
+
+  for (let i = 0; i < 10; i++) {
+    const item = questionTemplates[i];
+    questions.push({
+      id: `${discipline.id}-final-q${i + 1}`,
+      disciplineId: discipline.id,
+      questionNumber: i + 1,
+      question: `${i + 1}. ${item.q}`,
+      options: item.opts,
+    });
+  }
+
+  return questions;
+}

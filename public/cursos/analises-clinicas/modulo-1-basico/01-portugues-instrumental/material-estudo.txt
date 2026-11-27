@@ -1,0 +1,14 @@
+# AC-101 — PORTUGUÊS INSTRUMENTAL
+# CURSO TÉCNICO DE NÍVEL MÉDIO EM ANÁLISES CLÍNICAS — PRÉ-CURSO CAMPUS IA (200 HORAS NO PRÉ-CURSO)
+# MÓDULO: Módulo I — Básico | CARGA HORÁRIA PRÉ-CURSO: 10 HORAS
+# REFERÊNCIA DOCUMENTAL: Matriz Curricular CETAM (não confundir carga horária oficial com a carga de 10h por disciplina do pré-curso).
+
+--- Página 1: Secao 1: Contextualizacao e Ementa Tecnica — Português Instrumental
+Leitura crítica, interpretação de protocolos laboratoriais, redação técnica clara, coesão e terminologia aplicada à área de saúde e análises clínicas. No Pre-Curso CAMPUS IA, esta unidade curricular possui carga horaria padronizada de 10 horas, preparando o estudante com fundamentos teoricos, terminologia tecnica e boas praticas laboratoriais antes ou em paralelo a formacao oficial da matriz CETAM.
+
+--- Página 2: Secao 2: Competencias Profissionais e Procedimentos Operacionais (POP)
+Competencias centrais desta unidade: Interpretar manuais de equipamentos, bulas de reagentes e Procedimentos Operacionais Padrão (POPs); Redigir comunicações técnicas, registros de ocorrência e sínteses laboratoriais com precisão gramatical; Aplicar terminologia científica e normas ortográficas na documentação clínica. Todo procedimento laboratorial deve seguir Procedimentos Operacionais Padrao (POPs), respeitando as fases pre-analitica, analitica e pos-analitica, bem como rastreabilidade documental e normas sanitarias vigentes (RDC ANVISA e NR-32).
+
+--- Página 3: Secao 3: Controle de Qualidade, Biosseguranca e Correlacao Clinica
+A seguranca do paciente e a confiabilidade diagnostica dependem de identificacao correta em dois passos, uso rigoroso de EPIs e EPCs, calibracao periodica de equipamentos, monitoramento de controles internos (CIQ / regras de Westgard) e sigilo profissional em conformidade com a LGPD.
+

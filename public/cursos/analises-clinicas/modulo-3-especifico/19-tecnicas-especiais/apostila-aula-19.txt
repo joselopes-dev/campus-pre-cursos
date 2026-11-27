@@ -1,0 +1,14 @@
+# AC-303 — TÉCNICAS ESPECIAIS EM LABORATÓRIO DE ANÁLISES CLÍNICAS
+# CURSO TÉCNICO DE NÍVEL MÉDIO EM ANÁLISES CLÍNICAS — PRÉ-CURSO CAMPUS IA (200 HORAS NO PRÉ-CURSO)
+# MÓDULO: Módulo III — Específico | CARGA HORÁRIA PRÉ-CURSO: 10 HORAS
+# REFERÊNCIA DOCUMENTAL: Matriz Curricular CETAM (não confundir carga horária oficial com a carga de 10h por disciplina do pré-curso).
+
+--- Página 1: Secao 1: Contextualizacao e Ementa Tecnica — Técnicas Especiais em Laboratório de Análises Clínicas
+Diagnóstico molecular (extração de ácidos nucleicos, PCR convencional e PCR em tempo real - RT-qPCR), eletroforese de proteínas e hemoglobinas, gasometria arterial, citometria de fluxo e automação integrada. No Pre-Curso CAMPUS IA, esta unidade curricular possui carga horaria padronizada de 10 horas, preparando o estudante com fundamentos teoricos, terminologia tecnica e boas praticas laboratoriais antes ou em paralelo a formacao oficial da matriz CETAM.
+
+--- Página 2: Secao 2: Competencias Profissionais e Procedimentos Operacionais (POP)
+Competencias centrais desta unidade: Compreender o fluxo unidirecional e controle de contaminação em laboratórios de biologia molecular; Interpretar princípios operacionais de PCR em tempo real, eletroforese e gasometria clínica; Integrar sistemas laboratoriais informatizados (LIS) e interfaceamento de equipamentos. Todo procedimento laboratorial deve seguir Procedimentos Operacionais Padrao (POPs), respeitando as fases pre-analitica, analitica e pos-analitica, bem como rastreabilidade documental e normas sanitarias vigentes (RDC ANVISA e NR-32).
+
+--- Página 3: Secao 3: Controle de Qualidade, Biosseguranca e Correlacao Clinica
+A seguranca do paciente e a confiabilidade diagnostica dependem de identificacao correta em dois passos, uso rigoroso de EPIs e EPCs, calibracao periodica de equipamentos, monitoramento de controles internos (CIQ / regras de Westgard) e sigilo profissional em conformidade com a LGPD.
+

@@ -1,0 +1,14 @@
+# AC-112 — HEMATOLOGIA
+# CURSO TÉCNICO DE NÍVEL MÉDIO EM ANÁLISES CLÍNICAS — PRÉ-CURSO CAMPUS IA (200 HORAS NO PRÉ-CURSO)
+# MÓDULO: Módulo I — Específico | CARGA HORÁRIA PRÉ-CURSO: 10 HORAS
+# REFERÊNCIA DOCUMENTAL: Matriz Curricular CETAM (não confundir carga horária oficial com a carga de 10h por disciplina do pré-curso).
+
+--- Página 1: Secao 1: Contextualizacao e Ementa Tecnica — Hematologia
+Hematopoese, eritrograma, leucograma, plaquetograma, confecção e coloração de esfregaço sanguíneo (Panótico/May-Grünwald-Giemsa), índices hematimétricos, coagulograma e imuno-hematologia básica. No Pre-Curso CAMPUS IA, esta unidade curricular possui carga horaria padronizada de 10 horas, preparando o estudante com fundamentos teoricos, terminologia tecnica e boas praticas laboratoriais antes ou em paralelo a formacao oficial da matriz CETAM.
+
+--- Página 2: Secao 2: Competencias Profissionais e Procedimentos Operacionais (POP)
+Competencias centrais desta unidade: Preparar e corar extensões sanguíneas para análise morfológica em microscopia óptica; Interpretar parâmetros do hemograma automatizado e correlacionar com contagem diferencial manual; Executar provas básicas de hemostasia (TP, TTPA) e tipagem sanguínea ABO/Rh. Todo procedimento laboratorial deve seguir Procedimentos Operacionais Padrao (POPs), respeitando as fases pre-analitica, analitica e pos-analitica, bem como rastreabilidade documental e normas sanitarias vigentes (RDC ANVISA e NR-32).
+
+--- Página 3: Secao 3: Controle de Qualidade, Biosseguranca e Correlacao Clinica
+A seguranca do paciente e a confiabilidade diagnostica dependem de identificacao correta em dois passos, uso rigoroso de EPIs e EPCs, calibracao periodica de equipamentos, monitoramento de controles internos (CIQ / regras de Westgard) e sigilo profissional em conformidade com a LGPD.
+

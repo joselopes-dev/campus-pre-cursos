@@ -1,0 +1,14 @@
+# AC-110 — FUNDAMENTOS DE PATOLOGIA CLÍNICA
+# CURSO TÉCNICO DE NÍVEL MÉDIO EM ANÁLISES CLÍNICAS — PRÉ-CURSO CAMPUS IA (200 HORAS NO PRÉ-CURSO)
+# MÓDULO: Módulo I — Específico | CARGA HORÁRIA PRÉ-CURSO: 10 HORAS
+# REFERÊNCIA DOCUMENTAL: Matriz Curricular CETAM (não confundir carga horária oficial com a carga de 10h por disciplina do pré-curso).
+
+--- Página 1: Secao 1: Contextualizacao e Ementa Tecnica — Fundamentos de Patologia Clínica
+Mecanismos de lesão celular, inflamação aguda e crônica, distúrbios hemodinâmicos, neoplasias e integração das fases pré-analítica, analítica e pós-analítica no diagnóstico laboratorial. No Pre-Curso CAMPUS IA, esta unidade curricular possui carga horaria padronizada de 10 horas, preparando o estudante com fundamentos teoricos, terminologia tecnica e boas praticas laboratoriais antes ou em paralelo a formacao oficial da matriz CETAM.
+
+--- Página 2: Secao 2: Competencias Profissionais e Procedimentos Operacionais (POP)
+Competencias centrais desta unidade: Compreender a correlação entre processos patológicos e alterações em exames laboratoriais; Identificar interferentes pré-analíticos, analíticos e pós-analíticos nos laudos clínicos; Reconhecer valores críticos que demandam comunicação imediata à equipe médica. Todo procedimento laboratorial deve seguir Procedimentos Operacionais Padrao (POPs), respeitando as fases pre-analitica, analitica e pos-analitica, bem como rastreabilidade documental e normas sanitarias vigentes (RDC ANVISA e NR-32).
+
+--- Página 3: Secao 3: Controle de Qualidade, Biosseguranca e Correlacao Clinica
+A seguranca do paciente e a confiabilidade diagnostica dependem de identificacao correta em dois passos, uso rigoroso de EPIs e EPCs, calibracao periodica de equipamentos, monitoramento de controles internos (CIQ / regras de Westgard) e sigilo profissional em conformidade com a LGPD.
+
