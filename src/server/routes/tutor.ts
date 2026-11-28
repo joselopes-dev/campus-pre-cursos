@@ -10,7 +10,7 @@ export const tutorRouter = Router();
 // Cliente Gemini criado no servidor, de forma tardia, para ler as variáveis
 // disponíveis no Render sem expor a chave ao frontend.
 // GEMINI_API_KEY é o nome preferencial; os outros nomes são aceitos como compatibilidade.
-const GEMINI_MODEL = process.env.GEMINI_MODEL?.trim() || 'gemini-3.1-flash-lite';
+const GEMINI_MODEL = process.env.GEMINI_MODEL?.trim() || 'gemini-3.8-flash';
 const GEMINI_TIMEOUT_MS = Math.min(
   Math.max(Number(process.env.GEMINI_TIMEOUT_MS) || 45000, 15000),
   90000,
