@@ -287,29 +287,64 @@ export const Classroom: React.FC<ClassroomProps> = ({
             <div className="relative flex-1 sm:flex-initial">
               <button onClick={() => setIsDisciplineDropdownOpen(!isDisciplineDropdownOpen)} className="w-full sm:w-auto bg-gray-50 hover:bg-gray-100 text-gray-800 border border-gray-300 font-bold px-3 sm:px-3.5 py-2 rounded-xl text-xs flex items-center justify-center space-x-1.5 sm:space-x-2 transition-colors cursor-pointer"><Compass className="w-3.5 h-3.5 text-[#006633] shrink-0" /><span>Trocar Disciplina</span><span className="hidden sm:inline">({disciplinesList.length} Componentes)</span><ChevronDown className={`w-3.5 h-3.5 transition-transform ${isDisciplineDropdownOpen ? 'rotate-180' : ''}`} /></button>
               {isDisciplineDropdownOpen && (
-                <div className="absolute right-0 mt-2 w-80 sm:w-96 bg-white border border-gray-200 rounded-2xl shadow-xl z-40 p-3 space-y-2 max-h-[460px] overflow-y-auto animate-in fade-in zoom-in-95 duration-150">
-                  <div className="flex items-center justify-between border-b border-gray-100 pb-2 px-1"><span className="text-xs font-black text-gray-800 uppercase tracking-wider">Matriz ({activeCourse?.totalHours ?? disciplinesList.length * 10}h)</span><button onClick={() => setIsDisciplineDropdownOpen(false)} className="text-gray-400 hover:text-gray-600 p-1"><X className="w-3.5 h-3.5" /></button></div>
-                  <div className="flex flex-wrap items-center gap-1 p-1 bg-gray-100 rounded-lg text-[11px]">
-                    <button onClick={() => setModuleFilter('all')} className={`px-2 py-1 text-center font-bold rounded-md transition-colors ${moduleFilter === 'all' ? 'bg-white shadow-xs text-gray-900' : 'text-gray-600 hover:text-gray-900'}`}>Todos ({disciplinesList.length})</button>
-                    {(modules.length > 0
-                      ? modules
-                      : Array.from(new Set(disciplinesList.map((d) => d.moduleId))).sort((a, b) => a - b).map((id) => ({ id, title: `Mód. ${id}`, isSingleStage: false }))
-                    ).map((m) => {
-                      const count = disciplinesList.filter((d) => d.moduleId === m.id).length;
-                      return (
-                        <button key={m.id} onClick={() => setModuleFilter(m.id)} className={`px-2 py-1 text-center font-bold rounded-md transition-colors ${moduleFilter === m.id ? 'bg-white shadow-xs text-[#006633]' : 'text-gray-600 hover:text-gray-900'}`}>
-                          {m.isSingleStage ? `Etapa Única (${count})` : `Mód. ${m.id} (${count})`}
-                        </button>
-                      );
-                    })}
+                <>
+                  <div
+                    className="fixed inset-0 bg-black/25 z-40 sm:hidden"
+                    onClick={() => setIsDisciplineDropdownOpen(false)}
+                    aria-hidden="true"
+                  />
+                  <div className="fixed inset-x-3 top-20 max-h-[calc(100dvh-9rem)] sm:inset-x-auto sm:top-auto sm:absolute sm:right-0 sm:mt-2 sm:w-96 sm:max-h-[460px] bg-white border border-gray-200 rounded-2xl shadow-2xl sm:shadow-xl z-50 sm:z-40 p-3 space-y-2 overflow-y-auto animate-in fade-in zoom-in-95 duration-150">
+                    <div className="flex items-center justify-between border-b border-gray-100 pb-2 px-1">
+                      <span className="text-xs font-black text-gray-800 uppercase tracking-wider">
+                        Matriz ({activeCourse?.totalHours ?? disciplinesList.length * 10}h)
+                      </span>
+                      <button
+                        onClick={() => setIsDisciplineDropdownOpen(false)}
+                        className="text-gray-400 hover:text-gray-600 p-1.5 sm:p-1 cursor-pointer"
+                        aria-label="Fechar lista de disciplinas"
+                      >
+                        <X className="w-4 h-4 sm:w-3.5 sm:h-3.5" />
+                      </button>
+                    </div>
+                    <div className="flex flex-wrap items-center gap-1 p-1 bg-gray-100 rounded-lg text-[11px]">
+                      <button onClick={() => setModuleFilter('all')} className={`px-2 py-1 text-center font-bold rounded-md transition-colors cursor-pointer ${moduleFilter === 'all' ? 'bg-white shadow-xs text-gray-900' : 'text-gray-600 hover:text-gray-900'}`}>Todos ({disciplinesList.length})</button>
+                      {(modules.length > 0
+                        ? modules
+                        : Array.from(new Set(disciplinesList.map((d) => d.moduleId))).sort((a, b) => a - b).map((id) => ({ id, title: `Mód. ${id}`, isSingleStage: false }))
+                      ).map((m) => {
+                        const count = disciplinesList.filter((d) => d.moduleId === m.id).length;
+                        return (
+                          <button key={m.id} onClick={() => setModuleFilter(m.id)} className={`px-2 py-1 text-center font-bold rounded-md transition-colors cursor-pointer ${moduleFilter === m.id ? 'bg-white shadow-xs text-[#006633]' : 'text-gray-600 hover:text-gray-900'}`}>
+                            {m.isSingleStage ? `Etapa Única (${count})` : `Mód. ${m.id} (${count})`}
+                          </button>
+                        );
+                      })}
+                    </div>
+                    <div className="space-y-1.5 sm:space-y-1 pt-1">
+                      {disciplinesList.filter((d) => moduleFilter === 'all' || d.moduleId === moduleFilter).map((d) => {
+                        const isCurrent = d.id === currentDisciplineId;
+                        return (
+                          <button
+                            key={d.id}
+                            onClick={() => handleSwitchDiscipline(d.id)}
+                            className={`w-full text-left p-2.5 rounded-xl border text-xs flex items-start sm:items-center justify-between gap-2 transition-colors cursor-pointer ${isCurrent ? 'border-[#006633] bg-emerald-50 text-[#006633] font-bold shadow-xs' : 'border-gray-100 hover:border-emerald-200 hover:bg-gray-50 text-gray-700'}`}
+                          >
+                            <div className="space-y-0.5 min-w-0 flex-1 pr-1 sm:pr-2">
+                              <div className="flex flex-wrap items-center gap-1.5">
+                                <span className="font-mono text-[10px] bg-gray-200 text-gray-800 px-1.5 py-0.2 rounded font-bold">{d.code}</span>
+                                <span className="text-[10px] text-gray-500">Módulo {d.moduleId}</span>
+                              </div>
+                              <p className="font-semibold text-gray-900 whitespace-normal break-words leading-snug sm:truncate">
+                                {d.title}
+                              </p>
+                            </div>
+                            <span className="text-[10px] font-mono shrink-0 text-gray-500 font-bold pt-0.5 sm:pt-0">{d.hours}h</span>
+                          </button>
+                        );
+                      })}
+                    </div>
                   </div>
-                  <div className="space-y-1 pt-1">
-                    {disciplinesList.filter((d) => moduleFilter === 'all' || d.moduleId === moduleFilter).map((d) => {
-                      const isCurrent = d.id === currentDisciplineId;
-                      return (<button key={d.id} onClick={() => handleSwitchDiscipline(d.id)} className={`w-full text-left p-2.5 rounded-xl border text-xs flex items-center justify-between transition-colors cursor-pointer ${isCurrent ? 'border-[#006633] bg-emerald-50 text-[#006633] font-bold shadow-xs' : 'border-gray-100 hover:border-emerald-200 hover:bg-gray-50 text-gray-700'}`}><div className="space-y-0.5 truncate pr-2"><div className="flex items-center space-x-1.5"><span className="font-mono text-[10px] bg-gray-200 text-gray-800 px-1.5 py-0.2 rounded font-bold">{d.code}</span><span className="text-[10px] text-gray-500">Módulo {d.moduleId}</span></div><p className="truncate font-semibold text-gray-900">{d.title}</p></div><span className="text-[10px] font-mono shrink-0 text-gray-500 font-bold">{d.hours}h</span></button>);
-                    })}
-                  </div>
-                </div>
+                </>
               )}
             </div>
             <button onClick={() => openTutorWithContext(discipline.id, currentLesson.id)} className="flex-1 sm:flex-initial bg-emerald-50 hover:bg-emerald-100 text-[#006633] border border-emerald-300 font-bold px-3 sm:px-3.5 py-2 rounded-xl text-xs flex items-center justify-center space-x-1.5 sm:space-x-2 cursor-pointer shadow-xs truncate"><Bot className="w-4 h-4 shrink-0" /><span className="truncate">Tutor IA Desta Aula</span></button>
